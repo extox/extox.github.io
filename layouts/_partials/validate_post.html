@@ -1,0 +1,23 @@
+{{- /*
+  글은 allowedCategories 중 정확히 하나여야 합니다.
+  tech-shifts(기술 변화), engineering(엔지니어링), thoughts(생각)
+*/ -}}
+{{- $allowed := site.Params.allowedCategories | default (slice "tech-shifts" "engineering" "thoughts") -}}
+{{- $path := .File.Path -}}
+{{- $raw := .Params.categories -}}
+{{- $cats := slice -}}
+{{- if $raw -}}
+  {{- if eq (printf "%T" $raw) "string" -}}
+    {{- $cats = slice $raw -}}
+  {{- else -}}
+    {{- $cats = $raw -}}
+  {{- end -}}
+{{- end -}}
+{{- if ne (len $cats) 1 -}}
+  {{- errorf "%s: 분류는 tech-shifts(기술 변화), engineering(엔지니어링), thoughts(생각) 중 정확히 하나여야 합니다. 지금 값: %v" $path $raw -}}
+{{- else -}}
+  {{- $cat := printf "%s" (index $cats 0) -}}
+  {{- if not (in $allowed $cat) -}}
+    {{- errorf "%s: 사용할 수 없는 분류입니다 (%q). tech-shifts(기술 변화), engineering(엔지니어링), thoughts(생각) 중 하나를 쓰세요." $path $cat -}}
+  {{- end -}}
+{{- end -}}

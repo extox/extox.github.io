@@ -1,0 +1,5 @@
+{{- $js := resources.Get "js/mermaid.js" | minify | fingerprint -}}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous"></script>
+<pre class="diagram">
+{{- .Inner | strings.TrimSpace -}}
+</pre>
