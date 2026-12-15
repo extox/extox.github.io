@@ -1,0 +1,17 @@
+{{- $sp := site.Params.sponsor | default dict -}}
+{{- if and $sp.enabled (or $sp.buymeacoffee $sp.githubSponsors) -}}
+<nav class="sponsor-bar" aria-label="후원">
+    {{- with $sp.buymeacoffee -}}
+    <a href="{{ . }}">Buy Me a Coffee</a>
+    {{- end -}}
+    {{- with $sp.githubSponsors -}}
+    <a href="{{ . }}">GitHub Sponsors</a>
+    {{- end -}}
+</nav>
+{{- else -}}
+<div hidden data-slot="sponsor">
+    후원 링크 자리. 아직 꺼져 있습니다.
+    hugo.toml → [params.sponsor]
+    enabled = true 로 바꾸고 buymeacoffee 또는 githubSponsors 주소를 채우세요.
+</div>
+{{- end -}}

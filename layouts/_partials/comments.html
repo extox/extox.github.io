@@ -1,0 +1,54 @@
+{{- $g := site.Params.giscus | default dict -}}
+{{- $repo := $g.repo | default "" -}}
+{{- $repoID := $g.repoId | default "" -}}
+{{- $category := $g.category | default "" -}}
+{{- $categoryID := $g.categoryId | default "" -}}
+{{- $ready := and $g.enabled $repo $repoID $category $categoryID -}}
+{{- if $ready }}
+<script src="https://giscus.app/client.js"
+        data-repo="{{ $repo }}"
+        data-repo-id="{{ $repoID }}"
+        data-category="{{ $category }}"
+        data-category-id="{{ $categoryID }}"
+        data-mapping="{{ $g.mapping | default "pathname" }}"
+        data-strict="0"
+        data-reactions-enabled="{{ $g.reactionsEnabled | default "1" }}"
+        data-emit-metadata="0"
+        data-input-position="{{ $g.inputPosition | default "bottom" }}"
+        data-theme="{{ $g.theme | default "preferred_color_scheme" }}"
+        data-lang="{{ $g.lang | default "ko" }}"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+<script>
+    (function () {
+        var toggle = document.getElementById("theme-toggle");
+        if (!toggle) {
+            return;
+        }
+        toggle.addEventListener("click", function () {
+            var frame = document.querySelector("iframe.giscus-frame");
+            if (!frame) {
+                return;
+            }
+            var theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+            var payload = {
+                giscus: {
+                    setConfig: {
+                        theme: theme
+                    }
+                }
+            };
+            frame.contentWindow.postMessage(payload, "https://giscus.app");
+        });
+    })();
+</script>
+{{- else }}
+<div hidden data-slot="giscus">
+    giscus 댓글 자리. 아직 꺼져 있습니다.
+    hugo.toml → [params.giscus]
+    repoId, categoryId 를 채우고 enabled = true 로 바꾸세요.
+    저장소 Settings → General → Discussions 도 켜져 있어야 합니다.
+</div>
+{{- end }}

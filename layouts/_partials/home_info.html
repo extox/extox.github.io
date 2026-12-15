@@ -1,0 +1,24 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+    <header class="entry-header">
+        <h1>{{ .Title | markdownify }}</h1>
+    </header>
+    <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+    </div>
+    <nav class="home-categories" aria-label="분류">
+        {{- range site.Params.allowedCategories }}
+        {{- $slug := . }}
+        {{- with site.GetPage (printf "/categories/%s" $slug) }}
+        <a class="home-category" href="{{ .RelPermalink }}">
+            <span class="home-category-title">{{ .LinkTitle }}</span>
+            <span class="home-category-desc">{{ .Description }}</span>
+        </a>
+        {{- else }}
+        {{- errorf "분류 페이지가 없습니다: /categories/%s" $slug }}
+        {{- end }}
+        {{- end }}
+    </nav>
+</article>
+{{- end -}}

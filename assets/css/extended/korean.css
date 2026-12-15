@@ -1,0 +1,223 @@
+:root {
+    --main-width: 740px;
+    --content-gap: 1.4rem;
+    --theme: #f6f4f0;
+    --entry: #fbfaf7;
+    --primary: #1c1917;
+    --secondary: #57534e;
+    --tertiary: #d6d3d1;
+    --content: #292524;
+    --code-bg: #efeae3;
+    --code-block-bg: #1c1917;
+    --border: #e7e2da;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --theme: #1c1917;
+    --entry: #292524;
+    --primary: #fafaf9;
+    --secondary: #a8a29e;
+    --tertiary: #44403c;
+    --content: #e7e5e4;
+    --code-bg: #292524;
+    --code-block-bg: #0c0a09;
+    --border: #44403c;
+    color-scheme: dark;
+}
+
+::selection {
+    background: #d6d3d1;
+    color: #1c1917;
+}
+
+:root[data-theme="dark"] ::selection {
+    background: #44403c;
+    color: #fafaf9;
+}
+
+body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 18px;
+    line-height: 1.85;
+    letter-spacing: -0.012em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+.post-title,
+.entry-header h2,
+.home-info h1,
+.logo a {
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+    word-break: keep-all;
+}
+
+code,
+kbd,
+samp,
+pre,
+.highlight,
+.diagram {
+    letter-spacing: 0;
+}
+
+code,
+pre,
+pre code,
+.highlight code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.md-content pre,
+.md-content .highlight {
+    overflow-x: auto;
+}
+
+.md-content pre code {
+    word-break: normal;
+    white-space: pre;
+}
+
+.post-content {
+    line-height: 1.9;
+}
+
+.post-content > p,
+.post-content > ul,
+.post-content > ol,
+.post-content > blockquote {
+    max-width: 38rem;
+}
+
+.md-content li {
+    margin-top: 0.45rem;
+    line-height: 1.75;
+}
+
+.post-content blockquote {
+    color: var(--secondary);
+    line-height: 1.8;
+}
+
+.logo a svg {
+    width: 30px;
+    height: 30px;
+    flex: none;
+}
+
+.home-info.first-entry {
+    min-height: 0;
+    justify-content: flex-start;
+    margin-bottom: calc(var(--gap) * 1.25);
+}
+
+.home-categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 0.4rem;
+}
+
+.home-category {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-height: 100%;
+    padding: 0.95rem 1rem 1.05rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    text-decoration: none;
+}
+
+.home-category:hover,
+.home-category:focus-visible {
+    border-color: var(--secondary);
+}
+
+.home-category:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.home-category-title {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.35;
+}
+
+.home-category-desc {
+    color: var(--secondary);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    letter-spacing: -0.012em;
+}
+
+.post-meta .post-categories a,
+.post-content .post-meta a {
+    font-weight: 600;
+}
+
+.diagram {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    margin: 1.25rem 0 1.5rem;
+    padding: 1rem 0.75rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    word-break: normal;
+}
+
+.diagram svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.sponsor-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    max-width: calc(var(--main-width) + var(--gap) * 2);
+    margin: 0 auto 1.5rem;
+    padding: 0 var(--gap);
+    font-size: 0.92rem;
+}
+
+.sponsor-bar a {
+    color: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.35rem 0.85rem;
+    text-decoration: none;
+}
+
+.sponsor-bar a:hover {
+    color: var(--primary);
+    border-color: var(--tertiary);
+}
+
+.adsense-slot {
+    margin: 1.75rem 0 0.5rem;
+}
+
+@media screen and (max-width: 768px) {
+    .home-info.first-entry {
+        min-height: 0;
+    }
+
+    .home-categories {
+        grid-template-columns: 1fr;
+    }
+}

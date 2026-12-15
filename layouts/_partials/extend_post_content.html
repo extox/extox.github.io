@@ -1,0 +1,22 @@
+{{- $ad := site.Params.adsense | default dict -}}
+{{- if and $ad.enabled $ad.client $ad.slot -}}
+<div class="adsense-slot">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="{{ $ad.client }}"
+         data-ad-slot="{{ $ad.slot }}"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $ad.client }}" crossorigin="anonymous"></script>
+    <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+</div>
+{{- else -}}
+<div hidden data-slot="adsense">
+    Google AdSense 자리. 아직 꺼져 있습니다.
+    hugo.toml → [params.adsense]
+    enabled = true 로 바꾸고 client(ca-pub-...)와 slot 을 채우세요.
+    켜기 전에는 광고 스크립트를 넣지 않습니다.
+</div>
+{{- end -}}
